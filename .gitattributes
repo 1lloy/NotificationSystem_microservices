@@ -1,0 +1,11 @@
+# Общие правила для всех файлов
+* text=auto eol=lf
+
+# Java/YAML/JSON
+*.java text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+
+# Binary
+*.jar binary

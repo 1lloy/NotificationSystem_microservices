@@ -1,0 +1,23 @@
+# IDE (общее)
+.idea/
+*.iml
+.vscode/
+
+# Build (общее)
+target/
+**/target/
+build/
+
+# Maven wrapper
+.m2/
+
+# Docker
+docker-compose.override.yml
+
+# Логи (общее)
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

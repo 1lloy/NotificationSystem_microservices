@@ -1,0 +1,22 @@
+services:
+  postgres-users:
+    image: postgres:17.7-alpine
+    environment:
+      POSTGRES_DB: user_service_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: changeit
+    ports:
+      - 5432:5432
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.7.0
+    ports: ["2181:2181"]
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.0
+    ports: ["9092:9092"]
+    depends_on: [zookeeper]
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
