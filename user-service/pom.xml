@@ -97,6 +97,11 @@
             <artifactId>mapstruct</artifactId>
             <version>1.6.3</version>
         </dependency>
+        <dependency>
+            <groupId>com.illoy</groupId>
+            <artifactId>shared-dto</artifactId>
+            <version>1.0.0</version>
+        </dependency>
     </dependencies>
 
 	<build>

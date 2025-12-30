@@ -1,18 +1,17 @@
 package com.illoy.userservice.service;
 
+import com.illoy.dto.UserEvent;
 import com.illoy.userservice.db.entity.User;
 import com.illoy.userservice.dto.UserDto;
-import com.illoy.userservice.dto.UserEvent;
 import com.illoy.userservice.exception.EntityAlreadyExistsException;
 import com.illoy.userservice.mapper.UserMapper;
 import com.illoy.userservice.repository.NotificationLogRepository;
 import com.illoy.userservice.repository.UserRepository;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Map;
 
 @SuppressWarnings("NullableProblems")
 @Service
@@ -26,9 +25,7 @@ public class UserService {
 
     @Transactional
     public UserDto createUser(UserDto userDto) {
-        if (userRepository.existsByEmailOrPhoneForUpdate(
-                userDto.email(), userDto.phone()))
-        {
+        if (userRepository.existsByEmailOrPhoneForUpdate(userDto.email(), userDto.phone())) {
             throw new EntityAlreadyExistsException("User with this email/phone already exists");
         }
 
@@ -40,11 +37,14 @@ public class UserService {
 
         User createdUser = userRepository.save(user);
 
-        UserEvent event = new UserEvent(createdUser.getId(), createdUser.getEmail(), createdUser.getPhone(), "user.created");
+        UserEvent event = new UserEvent(
+                createdUser.getId(),
+                createdUser.getEmail(),
+                createdUser.getPhone(),
+                createdUser.getPreferences(),
+                "user.created");
 
-//        kafkaTemplate.send("user-events",
-//                "user.created",
-//                event);
+        kafkaTemplate.send("user-events", "user.created", event);
 
         // сохранение лога в таблице (чтобы проверять, что сервис выполнил отправку event в kafka
         logRepository.logUserEvent(event);

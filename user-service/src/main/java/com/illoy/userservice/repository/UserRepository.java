@@ -14,6 +14,5 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT EXISTS(SELECT 1 FROM User u WHERE u.email = :email or u.phone = :phone)")
-    boolean existsByEmailOrPhoneForUpdate(@Param("email") String email,
-                               @Param("phone") String phone);
+    boolean existsByEmailOrPhoneForUpdate(@Param("email") String email, @Param("phone") String phone);
 }

@@ -1,4 +1,3 @@
 package com.illoy.userservice.group;
 
-public interface CreateAction {
-}
+public interface CreateAction {}

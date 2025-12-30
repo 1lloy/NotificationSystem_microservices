@@ -1,14 +1,13 @@
 package com.illoy.userservice.db.entity;
 
 import jakarta.persistence.*;
+import java.time.LocalDateTime;
+import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
-
-import java.time.LocalDateTime;
-import java.util.Map;
 
 @Entity
 @Table(name = "users")
@@ -29,7 +28,7 @@ public class User {
 
     @Column(columnDefinition = "jsonb")
     @JdbcTypeCode(SqlTypes.JSON)
-    private Map<String, Object> preferences;
+    private Map<String, Boolean> preferences;
 
     private LocalDateTime createdAt;
 }
