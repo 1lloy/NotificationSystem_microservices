@@ -1,0 +1,7 @@
+# Maven wrapper
+mvnw text eol=lf
+./mvnw text eol=lf
+*.cmd text eol=crlf
+
+# Модульные скрипты (если есть)
+run.sh text eol=lf

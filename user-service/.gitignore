@@ -1,0 +1,11 @@
+# Локальные конфиги модуля
+application-local.yml
+application-*.yml
+application-dev*.yml
+
+# Локальные логи модуля
+logs/
+src/main/resources/static/
+
+# Тест результаты
+**/test-output/
